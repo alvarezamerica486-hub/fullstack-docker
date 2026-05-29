@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+
+    <title>Fullstack Docker</title>
+
+</head>
+
+<body>
+
+    <h1>Front-End funcionando 🚀</h1>
+
+    <button onclick="obtenerDatos()">Consultar API</button>
+
+    <h2 id="resultado"></h2>
+
+<script>
+
+async function obtenerDatos(){
+
+    try{
+
+        const respuesta = await fetch('http://localhost:3000/usuarios');
+
+        const datos = await respuesta.json();
+
+        document.getElementById('resultado').innerText=
+        'Fecha desde PostgreSQL: ' + datos[0].now;
+
+    }
+
+    catch(error){
+
+        document.getElementById('resultado').innerText=
+        'Error conectando API';
+
+    }
+
+}
+
+</script>
+
+</body>
+
+</html>
